@@ -47,6 +47,9 @@ function playRound(humanChoice, computerChoice) {
             console.log("You win! Rock wins over scissors.")
             humanScore++;
         }
+        else {
+            console.log("Tie");
+        }
     }
     else if (humanChoice.toLowerCase() === "paper") {
         if (computerChoice === "scissors") {
@@ -56,6 +59,9 @@ function playRound(humanChoice, computerChoice) {
         else if (computerChoice === "rock") {
             console.log("You win! Paper wins over rock.");
             humanScore++;
+        }
+        else {
+            console.log("Tie");
         }
     }
     else if (humanChoice.toLowerCase() === "scissors") {
@@ -67,7 +73,41 @@ function playRound(humanChoice, computerChoice) {
             console.log("You win! Scissors wins over paper.")
             humanScore++;
         }
+        else {
+            console.log("Tie");
+        }
     }
 }
 
-playRound(getHumanChoice(), "scissors");
+/* Loop through 5 rounds
+        Ask the user for their choice
+        Randomize the computer's choice
+        Call playRound()
+    If human score is higher than computer's score THEN
+        Log that human won
+    ELSE
+        Log that computer won
+*/
+function playGame() {
+    for (x = 0; x < 5; x++) {
+        playRound(getHumanChoice(), randomizeComputerChoice())
+    }
+
+    if (humanScore > computerScore) {
+        console.log("You win with " + humanScore + " points!");
+    }
+    else if (humanScore == computerScore) {
+        console.log("Both of you have " + humanScore + " points! Tie!");
+    }
+    else {
+        console.log("You lose!");
+    }
+}
+
+function randomizeComputerChoice(){
+    const choices = ["rock", "paper", "scissors"];
+
+    return choices[Math.floor(Math.random() * choices.length)];
+}
+
+playGame();
