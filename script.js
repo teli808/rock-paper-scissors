@@ -10,7 +10,7 @@ let computerScore = 0;
 function getHumanChoice() {
     let input = prompt("Is your next move rock, paper, or scissors?");
 
-    return input;
+    return input.toUpperCase();
     
     console.log(input);
 }
@@ -38,44 +38,29 @@ function getHumanChoice() {
     Increment score of human or computer based on winner
 */
 function playRound(humanChoice, computerChoice) {
-    if (humanChoice.toLowerCase() === "rock") {
-        if (computerChoice === "paper") {
-            console.log("You lose! Rock loses to paper.")
-            computerScore++;
-        }
-        else if (computerChoice === "scissors") {
-            console.log("You win! Rock wins over scissors.")
-            humanScore++;
-        }
-        else {
-            console.log("Tie");
-        }
+
+    if (humanChoice === computerChoice) {
+        console.log("Tie! No one wins.");
     }
-    else if (humanChoice.toLowerCase() === "paper") {
-        if (computerChoice === "scissors") {
-            console.log("You lose! Paper loses to scissors.");
-            computerScore++;
-        }
-        else if (computerChoice === "rock") {
-            console.log("You win! Paper wins over rock.");
-            humanScore++;
-        }
-        else {
-            console.log("Tie");
-        }
+
+    // Human lose conditions
+    if (
+        (humanChoice === "ROCK" && computerChoice === "PAPER") ||
+        (humanChoice === "PAPER" && computerChoice === "SCISSORS") ||
+        (humanChoice === "SCISSORS" && computerChoice === "ROCK")
+    ) {
+        console.log(`You lose! You chose ${humanChoice} while the computer chose ${computerChoice}.`)
+        computerScore++;
     }
-    else if (humanChoice.toLowerCase() === "scissors") {
-        if (computerChoice === "rock") {
-            console.log("You lose! Scissors loses to rock.");
-            computerScore++;
-        }
-        else if (computerChoice === "paper") {
-            console.log("You win! Scissors wins over paper.")
-            humanScore++;
-        }
-        else {
-            console.log("Tie");
-        }
+
+    // Human win conditions
+    if (
+        (humanChoice === "ROCK" && computerChoice === "SCISSORS") ||
+        (humanChoice === "PAPER" && computerChoice === "ROCK") ||
+        (humanChoice === "SCISSORS" && computerChoice === "PAPER")
+    ) {
+        console.log(`You win! You chose ${humanChoice} while the computer chose ${computerChoice}.`)
+        humanScore++;
     }
 }
 
@@ -100,12 +85,12 @@ function playGame() {
         console.log("Both of you have " + humanScore + " points! Tie!");
     }
     else {
-        console.log("You lose!");
+        console.log("You lose with " + humanScore + " points!");
     }
 }
 
 function randomizeComputerChoice(){
-    const choices = ["rock", "paper", "scissors"];
+    const choices = ["ROCK", "PAPER", "SCISSORS"];
 
     return choices[Math.floor(Math.random() * choices.length)];
 }
