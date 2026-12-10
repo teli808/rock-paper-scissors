@@ -42,9 +42,8 @@ function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
         console.log("Tie! No one wins.");
     }
-
     // Human lose conditions
-    if (
+    else if (
         (humanChoice === "ROCK" && computerChoice === "PAPER") ||
         (humanChoice === "PAPER" && computerChoice === "SCISSORS") ||
         (humanChoice === "SCISSORS" && computerChoice === "ROCK")
@@ -52,9 +51,8 @@ function playRound(humanChoice, computerChoice) {
         console.log(`You lose! You chose ${humanChoice} while the computer chose ${computerChoice}.`)
         computerScore++;
     }
-
     // Human win conditions
-    if (
+    else if (
         (humanChoice === "ROCK" && computerChoice === "SCISSORS") ||
         (humanChoice === "PAPER" && computerChoice === "ROCK") ||
         (humanChoice === "SCISSORS" && computerChoice === "PAPER")
